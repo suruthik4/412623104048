@@ -182,3 +182,4 @@ searchInput.addEventListener("input", function () {
 });
 
 loadProducts();
+addToCart(product);git add .
