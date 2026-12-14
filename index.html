@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thendral Organics – Shop</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <h2>Thendral Organics</h2>
+
+        <nav aria-label="Main navigation">
+            <a href="#home">Home</a>
+            <a href="#products">Products</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <p>
+            Cart: <span id="cart-count">0</span> items |
+            <span id="cart-total">₹0.00</span>
+        </p>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <h1>Welcome to Thendral Organics</h1>
+            <p>Fresh millets and cold-pressed oils from local farms.</p>
+            <a href="#products">Shop now</a>
+        </section>
+
+        <section id="products">
+            <h2>Our Products</h2>
+
+            <label for="search-input">Search products</label>
+            <input
+                type="search"
+                id="search-input"
+                placeholder="Search products..."
+            >
+
+            <div id="filter-buttons"></div>
+
+            <p id="result-count" aria-live="polite">
+                Showing 10 of 10 products
+            </p>
+
+            <p id="status" role="status" aria-live="polite"></p>
+
+            <div id="product-grid"></div>
+        </section>
+
+        <section id="about">
+            <h2>About Us</h2>
+            <p>We offer natural and healthy organic products.</p>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <p>Address: 12, Gandhipuram, Coimbatore – 641012</p>
+        <p>WhatsApp: 98765 43210</p>
+        <p>© 2026 Thendral Organics</p>
+    </footer>
+
+    <script src="js/cart.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>
