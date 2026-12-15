@@ -1,4 +1,3 @@
-
 let allProducts = [];
 let currentCategory = "All";
 let searchText = "";
@@ -19,20 +18,25 @@ async function loadProducts() {
             throw new Error("Failed to load products");
         }
 
-        allProducts = await response.json();
+        const products = await response.json();
 
-        console.log(allProducts);
+        if (!Array.isArray(products)) {
+            throw new Error("Invalid product data");
+        }
+
+        allProducts = products;
 
         statusBox.textContent = "";
 
         renderFilterButtons();
+
         applyFilters();
 
     } catch (error) {
         statusBox.textContent =
             "Sorry, products could not be loaded. Please refresh.";
 
-        console.error(error);
+        console.error("Product loading error:", error);
     }
 }
 
@@ -59,19 +63,24 @@ function renderFilterButtons() {
             category === currentCategory ? "true" : "false"
         );
 
+        if (category === currentCategory) {
+            button.classList.add("active");
+        }
+
         filterBox.appendChild(button);
     });
 }
 
 function applyFilters() {
     const filteredProducts = allProducts.filter(product => {
-
         const categoryMatch =
             currentCategory === "All" ||
             product.category === currentCategory;
 
+        const productName = String(product.name || "").toLowerCase();
+
         const searchMatch =
-            product.name.toLowerCase().includes(searchText);
+            productName.includes(searchText);
 
         return categoryMatch && searchMatch;
     });
@@ -88,98 +97,115 @@ function renderProducts(list) {
     if (list.length === 0) {
         const message = document.createElement("p");
 
+        message.className = "empty-message";
         message.textContent = "No products match your search.";
 
         grid.appendChild(message);
+
         return;
     }
 
     list.forEach(product => {
-
         const article = document.createElement("article");
+
         article.className = "product-card";
 
         const image = document.createElement("img");
 
         image.src =
-            `https://placehold.co/300x200?text=${product.id}`;
+            `https://placehold.co/300x200?text=${encodeURIComponent(product.id)}`;
 
         image.alt = product.name;
+        image.loading = "lazy";
+
+        image.onerror = function () {
+            image.src = "https://placehold.co/300x200?text=Product";
+        };
 
         const name = document.createElement("h3");
+
         name.textContent = product.name;
 
         const category = document.createElement("p");
+
+        category.className = "product-category";
         category.textContent = `Category: ${product.category}`;
 
         const price = document.createElement("p");
 
-        price.textContent = product.price.toLocaleString("en-IN", {
-            style: "currency",
-            currency: "INR"
-        });
+        price.className = "product-price";
+
+        price.textContent = Number(product.price).toLocaleString(
+            "en-IN",
+            {
+                style: "currency",
+                currency: "INR"
+            }
+        );
 
         const button = document.createElement("button");
 
         button.type = "button";
+        button.className = "add-to-cart-btn";
         button.textContent = "Add to cart";
 
-        article.appendChild(image);
-        article.appendChild(name);
-        article.appendChild(category);
-        article.appendChild(price);
-
         if (product.inStock === false) {
-
             const stockLabel = document.createElement("p");
 
             stockLabel.textContent = "Out of stock";
             stockLabel.className = "out-of-stock";
 
             button.disabled = true;
+            button.textContent = "Unavailable";
 
             article.appendChild(stockLabel);
 
         } else {
-
             button.addEventListener("click", function () {
                 addToCart(product);
             });
         }
 
+        article.appendChild(image);
+        article.appendChild(name);
+        article.appendChild(category);
+        article.appendChild(price);
         article.appendChild(button);
+
         grid.appendChild(article);
     });
 }
 
 filterBox.addEventListener("click", function (event) {
+    const button = event.target.closest("button");
 
-    if (event.target.tagName === "BUTTON") {
-
-        currentCategory = event.target.dataset.category;
-
-        const buttons = filterBox.querySelectorAll("button");
-
-        buttons.forEach(button => {
-
-            button.setAttribute(
-                "aria-pressed",
-                button.dataset.category === currentCategory
-                    ? "true"
-                    : "false"
-            );
-        });
-
-        applyFilters();
+    if (!button || !filterBox.contains(button)) {
+        return;
     }
+
+    currentCategory = button.dataset.category;
+
+    const buttons = filterBox.querySelectorAll("button");
+
+    buttons.forEach(button => {
+        const isActive =
+            button.dataset.category === currentCategory;
+
+        button.setAttribute(
+            "aria-pressed",
+            isActive ? "true" : "false"
+        );
+
+        button.classList.toggle("active", isActive);
+    });
+
+    applyFilters();
 });
 
 searchInput.addEventListener("input", function () {
-
     searchText = searchInput.value.trim().toLowerCase();
 
     applyFilters();
 });
 
 loadProducts();
-addToCart(product);git add .
