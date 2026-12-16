@@ -46,4 +46,4 @@ Note: Run the project using Live Server instead of opening the HTML file directl
 - `js/app.js` – Application logic.
 - `js/cart.js` – Shopping cart functionality.
 - `data/products.json` – Product information.
-- `BUGS.md` – Documentation of bugs found and fixed.
+- `BUGS.md` – Documentation of bugs found and fixed."# 412623104048" 
