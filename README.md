@@ -6,7 +6,7 @@ Built using HTML, CSS and JavaScript.
 
 ## Live Website
 
-https://varsha07sv.github.io/jrba-frontend--412623104052-/
+https://suruthik4.github.io/412623104048/
 
 ## Features
 
@@ -30,7 +30,7 @@ https://varsha07sv.github.io/jrba-frontend--412623104052-/
 
 1. Clone the repository:
 
-   `git clone https://github.com/varsha07sv/jrba-frontend--412623104052-.git`
+   `git clone https://github.com/suruthik4/412623104048.git`
 
 2. Open the project folder in VS Code.
 3. Install the Live Server extension if needed.
@@ -46,4 +46,4 @@ Note: Run the project using Live Server instead of opening the HTML file directl
 - `js/app.js` – Application logic.
 - `js/cart.js` – Shopping cart functionality.
 - `data/products.json` – Product information.
-- `BUGS.md` – Documentation of bugs found and fixed."# 412623104048" 
+- `BUGS.md` – Documentation of bugs found and fixed.
